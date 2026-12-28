@@ -349,7 +349,7 @@ class _ScannerHomeScreenState extends State<ScannerHomeScreen> {
                   ),
                   IconButton(
                     icon: Icon(Icons.share_rounded, color: accentColor, size: 22),
-                    onPressed: () => Share.share(content),
+                    onPressed: () => SharePlus.instance.share(ShareParams(text: content)),
                     tooltip: "Share",
                   ),
                 ],
