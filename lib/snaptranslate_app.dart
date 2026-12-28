@@ -421,14 +421,6 @@ class _ScannerHomeScreenState extends State<ScannerHomeScreen> {
       return;
     }
 
-    Future<void> _requestTranslation() async {
-      if (_sourceLanguage == _targetLanguage) {
-        _showMessage('Choose different source and target languages.');
-        return;
-      }
-      await _runFeature(_translate);
-    }
-
     setState(() {
       _isWorking = true;
       _translationText = '';
@@ -457,6 +449,14 @@ class _ScannerHomeScreenState extends State<ScannerHomeScreen> {
     } finally {
       await translator?.close();
     }
+  }
+
+  Future<void> _requestTranslation() async {
+    if (_sourceLanguage == _targetLanguage) {
+      _showMessage('Choose different source and target languages.');
+      return;
+    }
+    await _runFeature(_translate);
   }
 
   Future<void> _speak(String text) async {
@@ -954,7 +954,7 @@ class _ScannerHomeScreenState extends State<ScannerHomeScreen> {
           ),
         ),
         DropdownButtonFormField<TranslateLanguage>(
-          value: value,
+          initialValue: value,
           isExpanded: true,
           decoration: const InputDecoration(
             contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),

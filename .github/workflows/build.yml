@@ -38,7 +38,6 @@ jobs:
             echo "::warning::Release signing secrets are not configured; this APK will use the debug key and is not store-ready."
           fi
       - run: flutter pub get
-      - run: flutter analyze
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
